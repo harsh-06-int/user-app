@@ -1,0 +1,663 @@
+for wad practical exam I want to prepare for 
+
+Create an Angular application which will do following actions: Register
+User, Login User, Show User Data on Profile Component. Deploy the
+script on Google Cloud Environment.
+
+give simple to learn code because it has to write without any support 
+
+For your WAD practical exam, keep the project very simple so you can write it in the exam without internet help.
+
+You only need 3 things:
+
+Register User
+Login User
+Show User Data on Profile Component
+Deploy on Google Cloud
+
+Use:
+
+Angular
+Routing
+Simple form
+LocalStorage (instead of database)
+
+This is the easiest approach for exams.
+
+Step 1: Create Angular Project
+ng new user-app
+cd user-app
+ng serve
+Step 2: Create Components
+ng generate component register
+ng generate component login
+ng generate component profile
+
+Short form:
+
+ng g c register
+ng g c login
+ng g c profile
+Step 3: Add Routing
+
+Open app-routing.module.ts
+
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+
+import { RegisterComponent } from './register/register.component';
+import { LoginComponent } from './login/login.component';
+import { ProfileComponent } from './profile/profile.component';
+
+const routes: Routes = [
+  { path: '', component: RegisterComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'profile', component: ProfileComponent }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+Step 4: Add FormsModule
+
+Open app.module.ts
+
+import { FormsModule } from '@angular/forms';
+
+Inside imports:
+
+imports: [
+  BrowserModule,
+  AppRoutingModule,
+  FormsModule
+]
+Step 5: Register Component
+register.component.html
+<h2>Register User</h2>
+
+<form (ngSubmit)="registerUser()">
+
+  Name:
+  <input type="text" [(ngModel)]="user.name" name="name">
+  <br><br>
+
+  Email:
+  <input type="email" [(ngModel)]="user.email" name="email">
+  <br><br>
+
+  Password:
+  <input type="password" [(ngModel)]="user.password" name="password">
+  <br><br>
+
+  <button type="submit">Register</button>
+
+</form>
+
+<a routerLink="/login">Go To Login</a>
+register.component.ts
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-register',
+  templateUrl: './register.component.html'
+})
+export class RegisterComponent {
+
+  user = {
+    name: '',
+    email: '',
+    password: ''
+  };
+
+  registerUser() {
+
+    localStorage.setItem('user', JSON.stringify(this.user));
+
+    alert('User Registered');
+  }
+}
+Step 6: Login Component
+login.component.html
+<h2>Login User</h2>
+
+<form (ngSubmit)="loginUser()">
+
+  Email:
+  <input type="email" [(ngModel)]="email" name="email">
+  <br><br>
+
+  Password:
+  <input type="password" [(ngModel)]="password" name="password">
+  <br><br>
+
+  <button type="submit">Login</button>
+
+</form>
+login.component.ts
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-login',
+  templateUrl: './login.component.html'
+})
+export class LoginComponent {
+
+  email = '';
+  password = '';
+
+  constructor(private router: Router) {}
+
+  loginUser() {
+
+    let userData: any = localStorage.getItem('user');
+
+    let user = JSON.parse(userData);
+
+    if (
+      this.email == user.email &&
+      this.password == user.password
+    ) {
+
+      alert('Login Success');
+
+      this.router.navigate(['/profile']);
+
+    } else {
+
+      alert('Invalid User');
+
+    }
+  }
+}
+Step 7: Profile Component
+profile.component.html
+<h2>User Profile</h2>
+
+<p>Name: {{user.name}}</p>
+
+<p>Email: {{user.email}}</p>
+profile.component.ts
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-profile',
+  templateUrl: './profile.component.html'
+})
+export class ProfileComponent {
+
+  user: any;
+
+  constructor() {
+
+    let data: any = localStorage.getItem('user');
+
+    this.user = JSON.parse(data);
+  }
+}
+Step 8: Add Router Outlet
+
+Open app.component.html
+
+<router-outlet></router-outlet>
+Output Flow
+Register Page
+
+User enters:
+
+Name
+Email
+Password
+
+Data stored in:
+
+localStorage
+Login Page
+
+Checks:
+
+Email
+Password
+
+If correct:
+
+this.router.navigate(['/profile']);
+Profile Page
+
+Displays:
+
+Name
+Email
+Important Viva Questions
+1. Why FormsModule used?
+
+For:
+
+[(ngModel)]
+
+Two way data binding.
+
+2. Why Router used?
+
+To move between pages/components.
+
+Example:
+
+this.router.navigate(['/profile']);
+3. What is LocalStorage?
+
+Browser storage to store data temporarily.
+
+4. What is ngSubmit?
+
+Used to submit Angular form.
+
+5. What is ngModel?
+
+Used for two-way binding.
+
+Google Cloud Deployment (Very Important)
+
+Simplest deployment using Firebase Hosting.
+
+Install Firebase
+npm install -g firebase-tools
+Login
+firebase login
+Build Angular Project
+ng build
+Initialize Firebase
+firebase init
+
+Choose:
+
+Hosting
+dist/user-app/browser
+Yes for SPA
+Deploy
+firebase deploy
+
+You will get:
+
+Hosting URL
+5-Minute Exam Writing Flow
+
+Memorize this order:
+
+1. ng new
+2. ng g c register
+3. ng g c login
+4. ng g c profile
+5. Add routing
+6. Add FormsModule
+7. Register code
+8. Login code
+9. Profile code
+10. router-outlet
+11. ng serve
+12. firebase deploy
+Small Diagram for Theory
+Register Component
+        ↓
+LocalStorage
+        ↓
+Login Component
+        ↓
+Profile Component
+
+This is the easiest exam-friendly Angular practical you can fully write by memory.
+
+there is not app-routing .model.ts
+
+Your app.config.ts file probably has wrong export name.
+
+Open:
+
+src/app/app.config.ts
+
+Replace FULL code with this:
+
+import { ApplicationConfig } from '@angular/core';
+import { provideRouter } from '@angular/router';
+
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+
+  providers: [
+    provideRouter(routes)
+  ]
+
+};
+
+IMPORTANT:
+
+You MUST write:
+
+export const appConfig
+
+because Angular is importing:
+
+appConfig
+
+from:
+
+main.ts
+app.config.server.ts
+
+After saving run:
+
+ng serve
+
+again.
+
+It should work now.
+
+give me html and css for components 
+Register Component UI
+register.html
+<div class="container">
+
+    <h2>Register User</h2>
+
+    <form (ngSubmit)="registerUser()">
+
+        <input
+        type="text"
+        placeholder="Enter Name"
+        [(ngModel)]="user.name"
+        name="name">
+
+        <input
+        type="email"
+        placeholder="Enter Email"
+        [(ngModel)]="user.email"
+        name="email">
+
+        <input
+        type="password"
+        placeholder="Enter Password"
+        [(ngModel)]="user.password"
+        name="password">
+
+        <button type="submit">
+            Register
+        </button>
+
+    </form>
+
+    <a routerLink="/login">
+        Go To Login
+    </a>
+
+</div>
+register.css
+.container{
+
+    width:300px;
+    margin:auto;
+    margin-top:100px;
+    padding:20px;
+
+    border:1px solid gray;
+    border-radius:10px;
+
+    text-align:center;
+}
+
+input{
+
+    width:90%;
+    padding:10px;
+    margin:10px;
+}
+
+button{
+
+    width:95%;
+    padding:10px;
+
+    background-color:blue;
+    color:white;
+
+    border:none;
+    border-radius:5px;
+}
+
+a{
+
+    text-decoration:none;
+}
+Login Component UI
+login.html
+<div class="container">
+
+    <h2>Login User</h2>
+
+    <form (ngSubmit)="loginUser()">
+
+        <input
+        type="email"
+        placeholder="Enter Email"
+        [(ngModel)]="email"
+        name="email">
+
+        <input
+        type="password"
+        placeholder="Enter Password"
+        [(ngModel)]="password"
+        name="password">
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+</div>
+login.css
+.container{
+
+    width:300px;
+    margin:auto;
+    margin-top:100px;
+    padding:20px;
+
+    border:1px solid gray;
+    border-radius:10px;
+
+    text-align:center;
+}
+
+input{
+
+    width:90%;
+    padding:10px;
+    margin:10px;
+}
+
+button{
+
+    width:95%;
+    padding:10px;
+
+    background-color:green;
+    color:white;
+
+    border:none;
+    border-radius:5px;
+}
+Profile Component UI
+profile.html
+<div class="container">
+
+    <h2>User Profile</h2>
+
+    <p>
+        <b>Name:</b>
+        {{user.name}}
+    </p>
+
+    <p>
+        <b>Email:</b>
+        {{user.email}}
+    </p>
+
+</div>
+profile.css
+.container{
+
+    width:300px;
+    margin:auto;
+    margin-top:100px;
+
+    padding:20px;
+
+    border:1px solid gray;
+    border-radius:10px;
+
+    text-align:center;
+}
+
+p{
+
+    font-size:20px;
+}
+clear
+Browser bundles    
+Initial chunk files | Names       | Raw size
+main.js             | main        | 15.17 kB | 
+
+
+Server bundles     
+Initial chunk files | Names       | Raw size
+main.server.mjs     | main.server | 16.47 kB | 
+
+Application bundle generation complete. [0.121 seconds] - 2026-05-09T03:41:46.604Z
+
+Component update sent to client(s).
+Browser bundles    
+Initial chunk files | Names       | Raw size
+main.js             | main        | 16.16 kB | 
+
+
+Server bundles     
+Initial chunk files | Names       | Raw size
+main.server.mjs     | main.server | 17.46 kB | 
+
+Application bundle generation complete. [0.176 seconds] - 2026-05-09T03:41:53.911Z
+
+Component update sent to client(s).
+Browser bundles    
+Initial chunk files | Names       | Raw size
+main.js             | main        | 16.18 kB | 
+
+
+Server bundles     
+Initial chunk files | Names       | Raw size
+main.server.mjs     | main.server | 17.48 kB | 
+
+Application bundle generation complete. [0.120 seconds] - 2026-05-09T03:42:06.063Z
+
+Component update sent to client(s).
+Browser bundles    
+Initial chunk files | Names       | Raw size
+main.js             | main        | 17.08 kB | 
+
+
+Server bundles     
+Initial chunk files | Names       | Raw size
+main.server.mjs     | main.server | 18.37 kB | 
+
+Application bundle generation complete. [0.126 seconds] - 2026-05-09T03:42:12.302Z
+
+Component update sent to client(s).
+Browser bundles    
+Initial chunk files | Names       | Raw size
+main.js             | main        | 17.41 kB | 
+
+
+Server bundles     
+Initial chunk files | Names       | Raw size
+main.server.mjs     | main.server | 18.70 kB | 
+
+Application bundle generation complete. [0.080 seconds] - 2026-05-09T03:42:20.912Z
+
+Component update sent to client(s).
+Browser bundles    
+Initial chunk files | Names       | Raw size
+main.js             | main        | 17.96 kB | 
+
+
+Server bundles     
+Initial chunk files | Names       | Raw size
+main.server.mjs     | main.server | 19.25 kB | 
+
+Application bundle generation complete. [0.108 seconds] - 2026-05-09T03:42:27.664Z
+
+Component update sent to client(s).
+
+Everything is working correctly now ✅
+
+This message:
+
+Application bundle generation complete.
+Component update sent to client(s).
+
+means Angular compiled successfully.
+
+Now open browser:
+
+http://localhost:4200
+
+You should see:
+
+Register Page
+Login Page
+Profile Page
+Test Flow
+1. Register User
+
+Enter:
+
+Name
+Email
+Password
+
+Click:
+
+Register
+2. Go To Login
+
+Click:
+
+Go To Login
+3. Login
+
+Enter same:
+
+Email
+Password
+
+Click:
+
+Login
+4. Profile Page
+
+It should display:
+
+Name
+Email
+If Browser Not Opening
+
+Run:
+
+ng serve --open
+
+OR manually open:
+
+http://localhost:4200
+
+Your practical is now complete ✅

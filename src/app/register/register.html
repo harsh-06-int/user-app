@@ -1,0 +1,35 @@
+<div class="container">
+
+    <h2>Register User</h2>
+
+    <form (ngSubmit)="registerUser()">
+
+        <input
+        type="text"
+        placeholder="Enter Name"
+        [(ngModel)]="user.name"
+        name="name">
+
+        <input
+        type="email"
+        placeholder="Enter Email"
+        [(ngModel)]="user.email"
+        name="email">
+
+        <input
+        type="password"
+        placeholder="Enter Password"
+        [(ngModel)]="user.password"
+        name="password">
+
+        <button type="submit">
+            Register
+        </button>
+
+    </form>
+
+    <a routerLink="/login">
+        Go To Login
+    </a>
+
+</div>
